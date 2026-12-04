@@ -37,9 +37,151 @@
 
 
         <h3>ソースコード</h3>
-        ああああああ
-       <br>
-
+        <pre><code>001: &lt;!doctype html&gt;
+002: &lt;html lang=&quot;ja&quot;&gt;
+003: &lt;head&gt;
+004:   &lt;meta charset=&quot;UTF-8&quot; /&gt;
+005:   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+006:   &lt;title&gt;星間の導き｜占いラウンジ&lt;/title&gt;
+007:   &lt;meta name=&quot;description&quot; content=&quot;星座、タロット、数秘術などを選んで今日の運勢を占える占いサイト&quot; /&gt;
+008:   &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+009:   &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+010:   &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&amp;family=Shippori+Mincho:wght@500;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+011:   &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot; /&gt;
+012: &lt;/head&gt;
+013: &lt;body&gt;
+014:   &lt;div class=&quot;stars&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+015: 
+016:   &lt;header class=&quot;site-header&quot;&gt;
+017:     &lt;a class=&quot;brand&quot; href=&quot;#&quot; aria-label=&quot;本日の占い ホーム&quot;&gt;
+018:       &lt;span class=&quot;brand-mark&quot;&gt;✦&lt;/span&gt;
+019:       &lt;span&gt;
+020:         &lt;strong&gt;本日の占い&lt;/strong&gt;
+021:         &lt;small&gt;FORTUNE LOUNGE&lt;/small&gt;
+022:       &lt;/span&gt;
+023:     &lt;/a&gt;
+024:     &lt;nav class=&quot;header-actions&quot; aria-label=&quot;メインメニュー&quot;&gt;
+025:       &lt;button class=&quot;icon-button&quot; id=&quot;soundButton&quot; type=&quot;button&quot; aria-label=&quot;音を切り替える&quot;&gt;♪&lt;/button&gt;
+026:       &lt;button class=&quot;menu-button&quot; type=&quot;button&quot; aria-label=&quot;メニューを開く&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;
+027:     &lt;/nav&gt;
+028:   &lt;/header&gt;
+029: 
+030:   &lt;main&gt;
+031:     &lt;section class=&quot;hero&quot;&gt;
+032:       &lt;div class=&quot;hero-copy&quot;&gt;
+033:         &lt;p class=&quot;eyebrow&quot;&gt;&lt;span&gt;&lt;/span&gt; TODAY&#039;S READING &lt;span&gt;&lt;/span&gt;&lt;/p&gt;
+034:         &lt;h1&gt;今日の運勢を&lt;br&gt;&lt;em&gt;そっと&lt;/em&gt;読み解く&lt;/h1&gt;
+035:         &lt;p class=&quot;subtitle&quot;&gt;心に浮かぶ種類を選んで、あなたへの一日の導きを受け取ってください。&lt;/p&gt;
+036:       &lt;/div&gt;
+037: 
+038:       &lt;form class=&quot;fortune-panel&quot; id=&quot;fortuneForm&quot;&gt;
+039:         &lt;div class=&quot;fortune-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;占いの種類&quot;&gt;
+040:           &lt;button class=&quot;fortune-tab active&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; data-type=&quot;zodiac&quot;&gt;
+041:             &lt;span class=&quot;tab-icon&quot;&gt;♌&lt;/span&gt;&lt;span&gt;星座占い&lt;/span&gt;
+042:           &lt;/button&gt;
+043:           &lt;button class=&quot;fortune-tab&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; data-type=&quot;tarot&quot;&gt;
+044:             &lt;span class=&quot;tab-icon&quot;&gt;✦&lt;/span&gt;&lt;span&gt;タロット&lt;/span&gt;
+045:           &lt;/button&gt;
+046:           &lt;button class=&quot;fortune-tab&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; data-type=&quot;numerology&quot;&gt;
+047:             &lt;span class=&quot;tab-icon&quot;&gt;123&lt;/span&gt;&lt;span&gt;数秘術&lt;/span&gt;
+048:           &lt;/button&gt;
+049:           &lt;button class=&quot;fortune-tab&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; data-type=&quot;oracle&quot;&gt;
+050:             &lt;span class=&quot;tab-icon&quot;&gt;☾&lt;/span&gt;&lt;span&gt;今日の一言&lt;/span&gt;
+051:           &lt;/button&gt;
+052:         &lt;/div&gt;
+053: 
+054:         &lt;div class=&quot;form-content&quot;&gt;
+055:           &lt;div class=&quot;input-area&quot; id=&quot;zodiacInput&quot;&gt;
+056:             &lt;label for=&quot;zodiacSelect&quot;&gt;星座を選ぶ&lt;/label&gt;
+057:             &lt;div class=&quot;select-wrap&quot;&gt;
+058:               &lt;select id=&quot;zodiacSelect&quot;&gt;
+059:                 &lt;option value=&quot;牡羊座&quot;&gt;牡羊座　3/21 — 4/19&lt;/option&gt;
+060:                 &lt;option value=&quot;牡牛座&quot;&gt;牡牛座　4/20 — 5/20&lt;/option&gt;
+061:                 &lt;option value=&quot;双子座&quot;&gt;双子座　5/21 — 6/21&lt;/option&gt;
+062:                 &lt;option value=&quot;蟹座&quot;&gt;蟹座　6/22 — 7/22&lt;/option&gt;
+063:                 &lt;option value=&quot;獅子座&quot;&gt;獅子座　7/23 — 8/22&lt;/option&gt;
+064:                 &lt;option value=&quot;乙女座&quot;&gt;乙女座　8/23 — 9/22&lt;/option&gt;
+065:                 &lt;option value=&quot;天秤座&quot;&gt;天秤座　9/23 — 10/23&lt;/option&gt;
+066:                 &lt;option value=&quot;蠍座&quot;&gt;蠍座　10/24 — 11/22&lt;/option&gt;
+067:                 &lt;option value=&quot;射手座&quot;&gt;射手座　11/23 — 12/21&lt;/option&gt;
+068:                 &lt;option value=&quot;山羊座&quot;&gt;山羊座　12/22 — 1/19&lt;/option&gt;
+069:                 &lt;option value=&quot;水瓶座&quot;&gt;水瓶座　1/20 — 2/18&lt;/option&gt;
+070:                 &lt;option value=&quot;魚座&quot;&gt;魚座　2/19 — 3/20&lt;/option&gt;
+071:               &lt;/select&gt;
+072:             &lt;/div&gt;
+073:           &lt;/div&gt;
+074: 
+075:           &lt;div class=&quot;input-area hidden&quot; id=&quot;tarotInput&quot;&gt;
+076:             &lt;label for=&quot;tarotSelect&quot;&gt;カードを選ぶ&lt;/label&gt;
+077:             &lt;div class=&quot;select-wrap&quot;&gt;
+078:               &lt;select id=&quot;tarotSelect&quot;&gt;
+079:                 &lt;option value=&quot;random&quot;&gt;直感で選ぶ（ランダム）&lt;/option&gt;
+080:                 &lt;option value=&quot;太陽&quot;&gt;太陽&lt;/option&gt;
+081:                 &lt;option value=&quot;星&quot;&gt;星&lt;/option&gt;
+082:                 &lt;option value=&quot;月&quot;&gt;月&lt;/option&gt;
+083:                 &lt;option value=&quot;運命の輪&quot;&gt;運命の輪&lt;/option&gt;
+084:                 &lt;option value=&quot;恋人&quot;&gt;恋人&lt;/option&gt;
+085:               &lt;/select&gt;
+086:             &lt;/div&gt;
+087:           &lt;/div&gt;
+088: 
+089:           &lt;div class=&quot;input-area hidden&quot; id=&quot;numerologyInput&quot;&gt;
+090:             &lt;label for=&quot;birthDate&quot;&gt;生年月日を入れる&lt;/label&gt;
+091:             &lt;div class=&quot;date-wrap&quot;&gt;&lt;input id=&quot;birthDate&quot; type=&quot;date&quot; /&gt;&lt;/div&gt;
+092:           &lt;/div&gt;
+093: 
+094:           &lt;div class=&quot;input-area hidden&quot; id=&quot;oracleInput&quot;&gt;
+095:             &lt;label&gt;今日のテーマを選ぶ&lt;/label&gt;
+096:             &lt;div class=&quot;theme-options&quot;&gt;
+097:               &lt;button type=&quot;button&quot; class=&quot;theme-chip active&quot; data-theme=&quot;恋愛&quot;&gt;恋愛&lt;/button&gt;
+098:               &lt;button type=&quot;button&quot; class=&quot;theme-chip&quot; data-theme=&quot;仕事&quot;&gt;仕事&lt;/button&gt;
+099:               &lt;button type=&quot;button&quot; class=&quot;theme-chip&quot; data-theme=&quot;全体運&quot;&gt;全体運&lt;/button&gt;
+100:             &lt;/div&gt;
+101:           &lt;/div&gt;
+102: 
+103:           &lt;button class=&quot;reveal-button&quot; type=&quot;submit&quot;&gt;
+104:             &lt;span&gt;運勢を読む&lt;/span&gt;&lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;
+105:           &lt;/button&gt;
+106:         &lt;/div&gt;
+107:       &lt;/form&gt;
+108:     &lt;/section&gt;
+109: 
+110:     &lt;section class=&quot;result-section hidden&quot; id=&quot;resultSection&quot; aria-live=&quot;polite&quot;&gt;
+111:       &lt;div class=&quot;result-orb&quot; id=&quot;resultOrb&quot;&gt;✦&lt;/div&gt;
+112:       &lt;div class=&quot;result-copy&quot;&gt;
+113:         &lt;p class=&quot;result-type&quot; id=&quot;resultType&quot;&gt;今日の星座占い&lt;/p&gt;
+114:         &lt;h2 id=&quot;resultTitle&quot;&gt;星は静かに味方している&lt;/h2&gt;
+115:         &lt;p id=&quot;resultText&quot;&gt;&lt;/p&gt;
+116:         &lt;p class=&quot;result-translation hidden&quot; id=&quot;resultTranslation&quot;&gt;&lt;/p&gt;
+117:         &lt;div class=&quot;lucky-row&quot;&gt;
+118:           &lt;div class=&quot;lucky-color&quot;&gt;&lt;span class=&quot;color-dot&quot; id=&quot;luckyColorDot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;lucky-color-label&quot;&gt;&lt;small&gt;ラッキーカラー&lt;/small&gt;&lt;strong id=&quot;luckyColor&quot;&gt;アイボリー&lt;/strong&gt;&lt;/span&gt;&lt;/div&gt;
+119:           &lt;div class=&quot;lucky-item&quot;&gt;&lt;small&gt;ラッキーアイテム&lt;/small&gt;&lt;strong id=&quot;luckyItem&quot;&gt;小さな鏡&lt;/strong&gt;&lt;/div&gt;
+120:         &lt;/div&gt;
+121:       &lt;/div&gt;
+122:       &lt;button class=&quot;close-result&quot; id=&quot;closeResult&quot; type=&quot;button&quot; aria-label=&quot;結果を閉じる&quot;&gt;×&lt;/button&gt;
+123:     &lt;/section&gt;
+124: 
+125:     &lt;section class=&quot;daily&quot;&gt;
+126:       &lt;div class=&quot;section-heading&quot;&gt;
+127:         &lt;p&gt;GREAT PEOPLE&#039;S MESSAGE&lt;/p&gt;
+128:         &lt;h2&gt;偉人からのメッセージ&lt;/h2&gt;
+129:       &lt;/div&gt;
+130:       &lt;div class=&quot;message-card&quot;&gt;
+131:         &lt;div class=&quot;moon&quot;&gt;✦&lt;/div&gt;
+132:         &lt;blockquote id=&quot;greatQuote&quot;&gt;「千里の道も一歩から。」&lt;/blockquote&gt;
+133:         &lt;p class=&quot;great-translation hidden&quot; id=&quot;greatTranslation&quot;&gt;&lt;/p&gt;
+134:         &lt;p id=&quot;greatAuthor&quot;&gt;老子&lt;/p&gt;
+135:       &lt;/div&gt;
+136:     &lt;/section&gt;
+137:   &lt;/main&gt;
+138: 
+139:   &lt;footer&gt;
+140:     &lt;p&gt;本日の占い &lt;span&gt;✦&lt;/span&gt; ASTROLOGY &amp;amp; TAROT&lt;/p&gt;
+141:   &lt;/footer&gt;
+142: 
+143:   &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+144: &lt;/body&gt;
+145: &lt;/html&gt;</code></pre>
 
         <h3>YouTubeリンク</h3>
         <div class="video"><iframe width="560" height="315" src="ああああ" allowfullscreen></iframe></div>
